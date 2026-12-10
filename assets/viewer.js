@@ -16,13 +16,14 @@
   const methodInputs = [...document.querySelectorAll('.viewer-methods input')];
   const preferredMethods = new Set(methodInputs.filter(input=>input.checked).map(input=>input.value));
   const lastScenes = new Map();
+  const hybridUI=PhysDuoHybrid.create(frame=>{pause();state.frame=frame;drawFrame();});
   let manifest, activeTraining='pair', activeEval='movib', activeDataset='MOVi-B', activeTimestep=1;
-  const names={pair:'Pair',movia:'MOVi-A',movib:'MOVi-B',movis:'MOVi-S'};
+  const names={self:'Self',pair:'Pair',movia:'MOVi-A',movib:'MOVi-B',movis:'MOVi-S'};
   function fetchJSON(path){
     if(!cache.has(path)){
       const result=new Promise((resolve,reject)=>{
         const script=document.createElement('script');
-        script.src='assets/data/interactive-selected-20261115/'+path+'.js';
+        script.src='assets/data/interactive-selected-20261115/'+path+'.js?v=hybrid-ab6bdbd6a5a0';
         script.onload=()=>{
           const data=script.sceneData;
           script.remove();
@@ -63,7 +64,7 @@
     $('viewer-eval').value=activeEval;$('viewer-eval').disabled=false;
     sceneSelect.replaceChildren(...manifest.scenes[activeEval].map(id=>{
       const entry=manifest.exports.find(e=>e.train===activeTraining&&e.evaluation===activeEval&&e.scene===id);
-      return new Option(`Scene ${id} · ${entry.objects} objects`,id);
+      return new Option(`Scene ${id} · ${entry.objects} ${entry.objects===1?'object':'objects'}`,id);
     }));
     sceneSelect.value=lastScenes.get(`${activeTraining}/${activeEval}`)||(previousEval===activeEval&&manifest.scenes[activeEval].includes(previousScene)?previousScene:manifest.scenes[activeEval][0]);sceneSelect.disabled=false;
     updateTimestepControls();
@@ -100,7 +101,7 @@
   }
   const mobilePhysics=matchMedia('(max-width:650px)');let physicsUserChoice=false;
   function defaultPhysicsExpanded(){
-    return !mobilePhysics.matches&&methodInputs.some(input=>input.value==='Ours'&&input.checked&&!input.disabled);
+    return !mobilePhysics.matches&&methodInputs.some(input=>['Ours','Ours-Hybrid'].includes(input.value)&&input.checked&&!input.disabled);
   }
   function setPhysicsExpanded(expanded){
     const button=$('viewer-physics-toggle'),body=$('viewer-physics-body');
@@ -286,6 +287,7 @@
     const raw=data.frames[index];
     nodes.forEach(({mesh,poses})=>{mesh.position.copy(poses[index].position);mesh.quaternion.copy(poses[index].rotation);});
     updateContacts(index);
+    hybridUI.update(index,selected().includes('Ours-Hybrid'));
     $('viewer-frame').value=raw;$('viewer-frame-label').textContent=raw;
     state.dirty=true;
   }
@@ -296,22 +298,24 @@
     [...source.options].forEach(option=>{option.disabled=option.value!=='auto'&&!data.methods[option.value];});
     if(source.value!=='auto'&&!data.methods[source.value])source.value='auto';
     methodInputs.forEach(input=>{
+      input.closest('label').hidden=activeEval==='self'&&!['GT','Ours','Ours-Hybrid'].includes(input.value);
       input.disabled=!data.methods[input.value];
       input.checked=!input.disabled&&preferredMethods.has(input.value);
     });
     const trail=$('viewer-trail-method');
-    [...trail.options].forEach(option=>{option.disabled=!['visible','none'].includes(option.value)&&!data.methods[option.value];});
+    [...trail.options].forEach(option=>{option.disabled=!['visible','none'].includes(option.value)&&!data.methods[option.value];option.hidden=activeEval==='self'&&!['visible','none','GT','Ours','Ours-Hybrid'].includes(option.value);});
     if(!['visible','none'].includes(state.trailMethod)&&!data.methods[state.trailMethod]){state.trailMethod='visible';trail.value='visible';}
     $('viewer-training-note').textContent=`${names[data.setting.train]} → ${names[data.setting.evaluation]} · ${Object.keys(data.methods).filter(m=>m!=='GT').length} methods`;
-    methodInputs.forEach(input=>{input.closest('label').classList.toggle('is-unavailable',input.disabled);input.closest('label').title=input.disabled?(activeTimestep>1?'No native rollout at this timestep':'No matching scene in this method’s evaluation split'):(input.value==='Ours'?data.provenance.ours_version:`Train on ${names[data.setting.train]}`);});
+    methodInputs.forEach(input=>{input.closest('label').classList.toggle('is-unavailable',input.disabled);input.closest('label').title=input.disabled?(input.value==='Ours-Hybrid'?'Hybrid results have not been exported for this scene yet':activeTimestep>1?'No native rollout at this timestep':'No matching scene in this method’s evaluation split'):(input.value==='Ours-Hybrid'?'Analytic free flight + learned Self / Pair contact dynamics':input.value==='Ours'?data.provenance.ours_version:`Train on ${names[data.setting.train]}`);});
   }
   async function changeScene(){
     const version=++requestVersion;
-    state.loading=true;canvas.dataset.ready='loading';pause();message('Loading visual meshes…');
+    state.loading=true;canvas.dataset.ready='loading';pause();hybridUI.clear();message('Loading visual meshes…');
     try{
       const loaded=await loadData($('viewer-scene').value);if(version!==requestVersion)return;
       clearNodes();geometries.forEach(g=>g.dispose());geometries=[];data={...loaded,contactKey:loaded.id};
       updateMethodAvailability();
+      hybridUI.build(data);
       geometries=data.objects.map(obj=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(typed(obj.vertices,Float32Array),3));g.setIndex(new THREE.BufferAttribute(typed(obj.faces,Uint32Array),1));g.computeVertexNormals();g.computeBoundingSphere();return g;});
       $('viewer-frame').min=data.frames[0];$('viewer-frame').max=data.frames.at(-1);$('viewer-frame').step=data.frames[1]-data.frames[0]||1;
       pairContacts=window.PhysDuoContacts?.build(data.contactTrace===undefined?

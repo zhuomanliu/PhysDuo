@@ -1,0 +1,71 @@
+# Supplement A.2: 2 H800 GPUs × 64 windows × 3 strides = 384 windows/update.
+seed: 0
+model:
+  points: 128
+  history: 8
+  anchors: 4
+  width: 512
+  layers: 12
+  heads: 8
+  max_frames: 48
+  point_embedding_dim: 96
+  dt_hidden_dim: 128
+  max_forces: 2
+  num_materials: 4
+  mlp_ratio: 4.0
+  dropout: 0.0
+  rope_base: 10000.0
+  physical_dim: 12
+  reference_dt: 0.0417
+data:
+  test_split: datasets/splits/self.txt
+  strides: [1, 5, 10]
+  raw_dt: 0.00417
+  world_scale: 0.125
+  point_sampling: random
+  point_seed: 0
+training:
+  steps: 40000
+  batch_size: 64
+  gradient_accumulation_steps: 3
+  workers: 8
+  learning_rate: 0.0001
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_epsilon: 0.00000001
+  weight_decay: 0.01
+  warmup_steps: 500
+  max_grad_norm: 2.0
+  mixed_precision: bf16
+  log_every: 50
+  checkpoint_every: 5000
+  validation:
+    every_steps: 5000
+    num_batches: 10
+    batch_size: 8
+    workers: 2
+    inference_steps: 4
+  wandb:
+    project: physduo
+    mode: disabled
+  flow_matching:
+    sampling: logit_normal
+    logit_mean: 0.0
+    logit_std: 1.0
+    minimum: 0.001
+    maximum: 0.999
+  auxiliary:
+    smooth_l1_beta: 0.01
+    contact_weight: 5.0
+    contact_margin: 0.02
+    radius_eps: 0.0001
+  # Eq. (7): position is the conditional flow-matching loss.
+  loss:
+    position: 1.0
+    acceleration: 0.0
+    com_acceleration: 0.0
+    rotation: 0.035
+    angular_velocity: 0.05
+    consistency: 0.002
+    floor: 0.0
+    shape: 0.0

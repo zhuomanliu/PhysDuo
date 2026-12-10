@@ -1,0 +1,15 @@
+{
+  "seed": 0,
+  "algorithm": "existing loader: sorted H5 scene grouping; random.Random(seed).shuffle; last min(100, N//10); then exclude canonical test",
+  "scene_count": 11000,
+  "train_count": 10802,
+  "validation_count": 98,
+  "test_count": 100,
+  "overlap_count": 0,
+  "checkpoint_training_membership": "unknown: release checkpoint has no split provenance; these lists reproduce the current loader, not proven original training lists",
+  "sha256": {
+    "pair_train.txt": "9a84164341758004edf6945ef8e595f912f6e326bbe70947aea9842fcbadee10",
+    "pair_validation.txt": "6c58c781d64b5adc8d6e3fc7303a0653df9df63eac4bdf0793bd6a8ac3fb4046",
+    "pair.txt": "c281a97839004d61accb614d3cf07bbc623548ae937ce4696d6a68f1734e2d38"
+  }
+}

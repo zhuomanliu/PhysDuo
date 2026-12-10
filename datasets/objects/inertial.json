@@ -1,0 +1,98 @@
+{
+  "cone": {
+    "center": [
+      -0.0,
+      -0.0,
+      -0.0
+    ],
+    "base_mass": 0.4774
+  },
+  "cube": {
+    "center": [
+      0.0,
+      0.0,
+      -0.0
+    ],
+    "base_mass": 0.9936
+  },
+  "cylinder": {
+    "center": [
+      -0.0,
+      -0.0,
+      -0.0
+    ],
+    "base_mass": 0.7808
+  },
+  "dome": {
+    "center": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "base_mass": 0.0
+  },
+  "gear": {
+    "center": [
+      -0.0,
+      0.0,
+      -0.0
+    ],
+    "base_mass": 0.2842
+  },
+  "sphere": {
+    "center": [
+      0.0,
+      -0.0,
+      -0.0
+    ],
+    "base_mass": 0.5225
+  },
+  "sponge": {
+    "center": [
+      -0.0,
+      0.0,
+      0.0
+    ],
+    "base_mass": 0.5476
+  },
+  "spot": {
+    "center": [
+      -0.0,
+      0.0,
+      0.0
+    ],
+    "base_mass": 0.2763
+  },
+  "suzanne": {
+    "center": [
+      -0.0,
+      0.0,
+      0.0
+    ],
+    "base_mass": 0.3113
+  },
+  "teapot": {
+    "center": [
+      -0.0,
+      -0.0,
+      -0.0
+    ],
+    "base_mass": 0.3227
+  },
+  "torus": {
+    "center": [
+      -0.0,
+      -0.0,
+      -0.0
+    ],
+    "base_mass": 0.2627
+  },
+  "torus_knot": {
+    "center": [
+      0.0,
+      -0.0,
+      0.0
+    ],
+    "base_mass": 0.2724
+  }
+}

@@ -1,0 +1,14 @@
+/checkpoints/
+/ckpt/
+/.smoke/
+/outputs/
+/datasets/kubric/
+*.pt
+*.pth
+*.ckpt
+/rollout.npz
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+wandb/

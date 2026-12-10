@@ -1,0 +1,114 @@
+# Supplement A.2: frozen Self, 2 H800 GPUs × 64 windows × 3 strides.
+seed: 0
+model:
+  points: 128
+  anchors: 4
+  width: 256
+  heads: 8
+  layers: 3
+  stage_layers: 1
+  point_hidden_dim: 128
+  gate_hidden_dim: 192
+  dt_hidden_dim: 128
+  mlp_ratio: 4.0
+  dropout: 0.0
+  gate_initial_probability: 0.05
+  max_translation_scale: 0.25
+  max_delta_omega: 40.0
+  physical_dim: 12
+  reference_dt: 0.0417
+  gate_threshold: 0.5
+  proximity_scale: 0.03
+  broad_phase_scale: 0.25
+  swept_samples: 5
+data:
+  strides: [1, 5, 10]
+  raw_dt: 0.00417
+  world_scale: 0.125
+  point_sampling: random
+  point_seed: 0
+  train_splits:
+    movib-dual-collision-f481_points_h5: datasets/splits/pair_train.txt
+  validation_splits:
+    movib-dual-collision-f481_points_h5: datasets/splits/pair_validation.txt
+  test_splits:
+    movib-dual-collision-f481_points_h5: datasets/splits/pair.txt
+    MOVi-A_verts_h5: datasets/splits/movi.txt
+    MOVi-B_verts_h5: datasets/splits/movi.txt
+    MOVi-spheres_verts_h5: datasets/splits/movi.txt
+training:
+  steps: 15000
+  batch_size: 64
+  gradient_accumulation_steps: 3
+  workers: 8
+  learning_rate: 0.0001
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_epsilon: 0.00000001
+  weight_decay: 0.01
+  warmup_steps: 500
+  max_grad_norm: 1.0
+  mixed_precision: bf16
+  log_every: 50
+  checkpoint_every: 1000
+  keep_last_checkpoints: 2
+  validation:
+    every_steps: 1000
+    num_batches: 10
+    batch_size: 8
+    workers: 2
+    inference_steps: 4
+  wandb:
+    project: physduo
+    mode: disabled
+  collision_sampling: [0.25, 0.50, 0.25]
+  collision_bias_probability: 0.75
+  impact_radius: 2
+  contact_target:
+    mode: geometry_window
+    proximity_scale: 0.03
+    power: 1.5
+    neighbor_weight: 0.25
+  # The eight-step horizon and geometric tolerances come from the release implementation.
+  closed_loop:
+    steps: 8
+    window_mode: regenerate
+    inference_steps: 4
+    detach_between_steps: false
+    gate_weight: 0.2
+    radial_weight: 0.0
+    supervise_contact_responses: true
+    physics:
+      objects: datasets/objects
+      samples: 256
+      max_faces: 2160
+      max_components: 76
+      independent_precontact: true
+      quiet_exempt_contact_recovery: true
+      penetration_tolerance_m: 0.001
+      penetration_weight: 0.0
+      normal_velocity_weight: 0.0
+  gate_teacher_weight: 0.0
+  hard_gate_exposure:
+    mode: hard_all_steps
+  gate_curriculum:
+    teacher_steps: 2000
+    transition_steps: 4000
+  loss:
+    position: 1.0
+    gate: 0.2
+    delta_velocity: 2.0
+    delta_angular_velocity: 1.0
+    smooth_l1_beta: 0.02
+    gate_positive_weight: 4.0
+    gate_negative_weight: 1.0
+    contact_epsilon: 0.00000001
+  generated_history:
+    mode: pair
+    start_step: 4000
+    start_probability: 0.10
+    final_probability: 0.40
+    ramp_steps: 6000
+    max_prefix_steps: 6
+    prefix_curriculum_steps: 8000
+    inference_steps: 4

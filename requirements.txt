@@ -1,0 +1,10 @@
+# Tested with Python 3.10 and the CUDA 12.1 build of PyTorch.
+torch==2.5.1
+diffusers==0.33.0
+einops==0.8.2
+numpy==1.26.3
+scipy==1.15.3
+h5py==3.16.0
+PyYAML==6.0.3
+trimesh==4.12.2
+manifold3d==3.5.4

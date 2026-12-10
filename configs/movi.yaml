@@ -1,0 +1,13 @@
+# MOVi-A/B/S share this recipe; --data selects the training split.
+# python -m torch.distributed.run --standalone --nproc-per-node=2 train_scene.py --data DATA --self-checkpoint checkpoints/self.pt --output OUTPUT
+# Each rank sums 64 scene gradients per stride, processing one scene at a time.
+steps: 15000
+batch_size: 64
+lr: 0.0001
+adam_beta1: 0.9
+adam_beta2: 0.999
+weight_decay: 0.01
+strides: [1, 5, 10]
+# Implementation choices for the cosine schedule and unroll length.
+warmup_steps: 50
+horizon: 8

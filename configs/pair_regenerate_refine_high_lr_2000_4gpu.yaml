@@ -1,0 +1,142 @@
+data:
+  point_sampling: random
+  point_seed: 0
+  raw_dt: 0.00417
+  selection_rollout_steps: 8
+  strides:
+  - 1
+  - 5
+  - 10
+  test_splits:
+    movib-dual-collision-f481_points_h5: datasets/splits/pair.txt
+  train_splits:
+    movib-dual-collision-f481_points_h5: datasets/splits/pair_train.txt
+  validation_splits:
+    movib-dual-collision-f481_points_h5: datasets/splits/pair_validation.txt
+  world_scale: 0.125
+model:
+  anchors: 4
+  broad_phase_scale: 0.25
+  dropout: 0.0
+  dt_hidden_dim: 128
+  gate_hidden_dim: 192
+  gate_initial_probability: 0.05
+  gate_threshold: 0.5
+  heads: 8
+  layers: 3
+  max_delta_omega: 40.0
+  max_translation_scale: 0.25
+  mlp_ratio: 4.0
+  physical_dim: 12
+  point_hidden_dim: 128
+  points: 128
+  proximity_scale: 0.03
+  reference_dt: 0.0417
+  stage_layers: 1
+  swept_samples: 5
+  width: 256
+seed: 0
+training:
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_epsilon: 1.0e-08
+  batch_size: 4
+  checkpoint_every: 50
+  closed_loop:
+    detach_between_steps: false
+    enter_scale: 0.25
+    exit_scale: 0.35
+    gate_weight: 0.2
+    inference_steps: 4
+    physics:
+      approach_band_m: 0.1
+      approach_min_speed_m_s: 0.05
+      approach_velocity_margin_m_s: 0.05
+      approach_velocity_weight: 0.04
+      contact_band_m: 0.01
+      independent_precontact: true
+      max_components: 76
+      max_faces: 2160
+      normal_beta: 0.1
+      normal_min_gap_m: 1.0e-05
+      normal_speed_scale_m_s: 1.0
+      normal_velocity_weight: 0.02
+      objects: datasets/objects
+      penetration_ramp_steps: 50
+      penetration_scale_m: 0.01
+      penetration_start_step: 0
+      penetration_tolerance_m: 0.001
+      penetration_weight: 0.002
+      quiet_exempt_contact_recovery: true
+      recovery_from_start: true
+      relative_recovery_mode: exponential_depth
+      relative_recovery_tau_seconds: 0.1
+      relative_recovery_weight: 0.005
+      samples: 256
+    position_weight: 1.0
+    radial_weight: 0.02
+    steps: 8
+    window_mode: regenerate
+  collision_bias_probability: 0.75
+  collision_sampling:
+  - 0.25
+  - 0.5
+  - 0.25
+  contact_target:
+    event_max_gap: 0.02
+    mode: decoupled_window
+    neighbor_weight: 0.25
+    power: 1.5
+    proximity_scale: 0.03
+    window_enter_gap_m: 0.02
+    window_exit_gap_m: 0.03
+  gate_curriculum:
+    teacher_steps: 2000
+    transition_steps: 4000
+  gate_teacher_weight: 0.0
+  generated_history:
+    final_probability: 0.2
+    inference_steps: 4
+    max_prefix_steps: 6
+    mode: pair
+    prefix_curriculum_steps: 500
+    ramp_steps: 500
+    start_probability: 0.05
+    start_step: 0
+  gradient_accumulation_steps: 3
+  hard_gate_exposure:
+    final_probability: 0.25
+    mode: hard_all_steps
+    ramp_steps: 160
+    start_step: 40
+  impact_radius: 2
+  keep_last_checkpoints: 40
+  learning_rate: 1.0e-05
+  log_every: 10
+  log_stride_physics: true
+  loss:
+    contact_epsilon: 1.0e-08
+    delta_angular_velocity: 1.0
+    delta_velocity: 2.0
+    gate: 0.2
+    gate_negative_weight: 1.0
+    gate_positive_weight: 4.0
+    position: 1.0
+    quiet_window_weight: 0.25
+    smooth_l1_beta: 0.02
+  max_grad_norm: 1.0
+  mixed_precision: bf16
+  steps: 2000
+  stride_gradient_diagnostics_every: 50
+  validation:
+    batch_size: 8
+    every_steps: 250
+    inference_steps: 4
+    num_batches: 4
+    workers: 2
+  wandb:
+    mode: disabled
+    project: physduo
+  warmup_steps: 50
+  weight_decay: 0.01
+  workers: 4

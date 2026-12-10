@@ -30,13 +30,14 @@
     "movib-330",
     "movib-908",
     "movis-55",
+    "movis-82",
     "movis-93",
     "movis-236",
     "movis-301",
     "movis-772",
     "movis-1197"
   ],
-  "comparisons": 105,
+  "comparisons": 108,
   "max_gt_alignment_error_m": 2.449215042315275e-07,
-  "source_sha256": "c455c304e66a91ac5cf2826f7eae570a55eb1b1bd7f8d29a49bf772a9fad2bd8"
+  "source_sha256": "8e07d46499d657d1542dc42a66110d9a7d766d2c89e824d8c5b5dcdc137f00cf"
 }

@@ -3,7 +3,7 @@
 /* A quiet accent and a brief sheen draw attention without extra labels. */
 .viewer-shell .viewer-methods .hybrid-chip{position:relative;overflow:hidden;transition:border-color .2s,background .2s}
 .viewer-shell .viewer-methods .hybrid-chip:has(input:enabled:not(:checked)){border-color:color-mix(in srgb,var(--blue) 60%,var(--line))}
-.viewer-shell .viewer-methods .hybrid-chip:has(input:enabled:not(:checked))::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 25%,color-mix(in srgb,var(--blue) 16%,transparent) 50%,transparent 75%);transform:translateX(-110%);animation:hybrid-sheen 7s ease-in-out 3}
+.viewer-shell .viewer-methods .hybrid-chip:has(input:enabled:not(:checked))::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 25%,color-mix(in srgb,var(--blue) 16%,transparent) 50%,transparent 75%);transform:translateX(-110%);animation:hybrid-sheen 7s ease-in-out infinite}
 .viewer-shell .viewer-methods .hybrid-chip:has(input:enabled):hover{border-color:var(--blue)}
 .viewer-shell .viewer-methods .hybrid-chip:has(input:checked){border-color:var(--blue);background:var(--blue-soft);color:var(--blue)}
 .hybrid-chip input{accent-color:var(--blue)}

@@ -16,6 +16,7 @@
     "pair-1192",
     "pair-1193",
     "pair-1197",
+    "movia-82",
     "movia-124",
     "movia-236",
     "movia-301",
@@ -35,7 +36,7 @@
     "movis-772",
     "movis-1197"
   ],
-  "comparisons": 102,
+  "comparisons": 105,
   "max_gt_alignment_error_m": 2.449215042315275e-07,
-  "source_sha256": "4ab897cf3db56dd4b25d2607bfbf8ff56f22369382266ee4636a4cd61d517453"
+  "source_sha256": "c455c304e66a91ac5cf2826f7eae570a55eb1b1bd7f8d29a49bf772a9fad2bd8"
 }

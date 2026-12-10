@@ -20,6 +20,7 @@
     "movia-236",
     "movia-301",
     "movia-641",
+    "movib-4",
     "movib-47",
     "movib-54",
     "movib-309",
@@ -29,7 +30,7 @@
     "movis-301",
     "movis-1197"
   ],
-  "comparisons": 84,
+  "comparisons": 87,
   "max_gt_alignment_error_m": 2.449215042315275e-07,
-  "source_sha256": "01a2d70e22787df5d9d861e504ff6b9ef2020882a47ace9c309223e11bce77db"
+  "source_sha256": "639bb82a8d20600ba696c07661f02a897946a6b595cd34f00bc50a8a1d4b6b66"
 }

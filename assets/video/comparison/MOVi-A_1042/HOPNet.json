@@ -1,0 +1,14 @@
+{
+  "scene": "MOVi-A_1042",
+  "stride": 1,
+  "method": "HOPNet",
+  "frames": 401,
+  "fps": 60.0,
+  "seconds": 6.68,
+  "render_seconds": 436.86,
+  "status": "rendered",
+  "ground_shadows": true,
+  "floor_z": 0.0,
+  "vertex_overlay": false,
+  "render_profile": "earth-fixed-floor-shadow-no-vertices-v2"
+}

@@ -1,0 +1,95 @@
+/* Preserve the original project-page layout. */
+button.resource-unavailable:disabled{cursor:not-allowed;opacity:.65}
+.nav-resources button.resource-unavailable{border:0;background:transparent;padding:0;font:inherit;color:inherit;display:inline-flex;align-items:center;gap:4px}
+.hero-credits .hero-authors{justify-content:center}
+.anonymous-reveal{animation:anonymous-fade .5s ease both}
+@keyframes anonymous-fade{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.anonymous-reveal{animation:none!important}.intro-reel-track{animation:none!important}}
+
+/* Reveal complete modules once as they enter the lower edge of the viewport. */
+.scroll-reveal{opacity:1;transform:translateY(0);transition:opacity 1.05s cubic-bezier(.2,.65,.3,1),transform 1.05s cubic-bezier(.2,.65,.3,1)}
+.scroll-reveal.scroll-reveal-pending{opacity:0;transform:translateY(48px)}
+@media(prefers-reduced-motion:reduce){.scroll-reveal,.scroll-reveal.scroll-reveal-pending{opacity:1;transform:none;transition:none}}
+
+/* Quantitative results: endpoint geometry and interval physics. */
+#metric-panels{display:flex;flex-direction:column;gap:20px}
+.metric-category{padding:22px;border:1px solid #dce5ee;border-radius:16px;background:#f5f8fc;min-width:0}
+.metric-category.physical{background:#f2f8f5;border-color:#d7e8df}
+.metric-category-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:22px}
+.metric-category-head h4{margin:0;font-size:18px;font-weight:650;color:#375372;letter-spacing:-.2px}
+.physical .metric-category-head h4{color:#39705a}
+.metric-category-head>span{font-size:12px;color:var(--secondary);white-space:nowrap}
+.metric-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.physical .metric-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.metric-category .metric-panel h4{font-size:17px}
+.metric-exact-group{padding:16px 0}.metric-exact-group>h4{font-size:18px;margin:0 0 12px;color:#375372}
+.metric-exact-group.physical{border-top:2px solid #d7e8df}.metric-exact-group.physical>h4{color:#39705a}
+[data-theme="dark"] .metric-category{background:#17212d;border-color:#314254}
+[data-theme="dark"] .metric-category.physical{background:#182923;border-color:#314d40}
+[data-theme="dark"] .metric-category-head h4,[data-theme="dark"] .metric-exact-group>h4{color:#a9c6e7}
+[data-theme="dark"] .physical .metric-category-head h4,[data-theme="dark"] .metric-exact-group.physical>h4{color:#a2d2b9}
+@media(max-width:1000px){.metric-category-grid,.physical .metric-category-grid{grid-template-columns:1fr}.metric-category .metric-panel+.metric-panel{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:20px}.metric-category .metric-panel .metric-summary{min-height:0}}
+@media(max-width:600px){.metric-category{padding:16px}.metric-category-head{align-items:flex-start;flex-direction:column;gap:4px}.metric-category .metric-panel .metric-row{grid-template-columns:75px minmax(0,1fr) 70px;gap:6px}}
+
+/* Keep physics accents distinct from geometry. */
+.metric-category.physical,.metric-exact-group.physical{--blue:#39705a;--blue-dark:#28513f;--blue-soft:#e5f1ea}
+[data-theme="dark"] .metric-category.physical,[data-theme="dark"] .metric-exact-group.physical{--blue:#a2d2b9;--blue-dark:#c0e5d1;--blue-soft:#253e32}
+
+.metric-autoplay-controls{gap:16px;flex-wrap:wrap}
+.metric-autoplay-controls .metric-horizon{display:flex;align-items:center;gap:12px;margin:0;padding:0;border:0}
+.metric-autoplay-controls .metric-horizon>.micro{white-space:nowrap}
+.metric-autoplay-controls #metric-horizons{margin:0}
+@media(max-width:600px){.metric-overview-head>.micro{width:100%}.metric-autoplay-controls{width:100%;margin-left:0;gap:8px;flex-wrap:nowrap}.metric-autoplay-controls .metric-horizon{flex:1;min-width:0;flex-wrap:wrap;gap:5px}.metric-autoplay-controls #metric-horizons{width:100%;flex-basis:100%}.metric-autoplay-controls>.small-button{flex-shrink:0;align-self:flex-end}}
+
+/* Remove unused space beneath metric summaries. */
+.metric-category .metric-panel .metric-summary{min-height:0;margin-bottom:0;padding-bottom:0}
+.metric-category{padding-bottom:14px}
+
+/* Inset exact-value sections from the disclosure border. */
+#metrics-table{padding:4px 24px 20px}
+#metrics-table .metric-exact-group{padding:18px 0 12px}
+#metrics-table .metric-exact-group>h4{margin:0 0 12px;padding:0 15px}
+#metrics-table .metric-exact-group.physical{margin-top:12px;padding-top:24px}
+@media(max-width:600px){#metrics-table{padding:2px 12px 14px}#metrics-table .metric-exact-group>h4{padding:0 10px;font-size:17px}}
+
+/* Emphasize the collision-aware revision described in the manuscript. */
+.method-revise{background:#e5e5e3;color:#245d8c;font-weight:700;border-radius:4px;padding:.04em .22em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+[data-theme="dark"] .method-revise{background:#3b3b3b;color:#d6eaff}
+
+/* Stable video edges while the marquee moves across fractional pixels. */
+.intro-demos{margin:0 0 64px}
+.intro-demos .intro-reel{margin-bottom:0}
+.intro-demos{position:relative}
+.intro-demos .intro-reel-window{overflow:clip}
+.intro-demos figcaption{position:absolute;top:100%;right:0;margin-top:8px;text-align:right;visibility:hidden}
+.intro-demos.has-detail figcaption{visibility:visible}
+.intro-reel-card .demo-description{
+  position:absolute;inset:auto 0 0;box-sizing:border-box;padding:30px 13px 10px;
+  color:#fff;background:linear-gradient(to bottom,transparent,rgba(12,20,27,.44) 46%,rgba(12,20,27,.69));
+  font-size:14px;line-height:1.35;text-align:left;text-shadow:0 1px 2px #0008;
+  visibility:hidden;opacity:0;pointer-events:none;transition:opacity .15s ease;
+}
+.intro-reel-card.show-detail .demo-description{visibility:visible;opacity:1}
+@media(prefers-reduced-motion:reduce){.intro-reel-card .demo-description{transition:none}.intro-reel-card video[controls]+.demo-description{bottom:36px}}
+.intro-demos .demo-credit{color:#746f68;font-weight:400;letter-spacing:.015em;text-transform:none}
+:root[data-theme=dark] .intro-demos .demo-credit{color:#899098}
+.intro-demos .demo-info{position:absolute;z-index:1;right:6px;top:6px;width:36px;height:36px;border:0;padding:0;border-radius:50%;background:transparent;color:white;font:italic bold 15px Georgia,serif;opacity:0;cursor:pointer}
+.intro-demos .demo-info::before{content:"";position:absolute;z-index:-1;inset:6px;border-radius:50%;background:#162432c9}
+.intro-demos .demo-info:focus-visible{opacity:1;outline:2px solid var(--blue)}
+@media(any-pointer:coarse){.intro-demos .demo-info{opacity:1}}
+@media(max-width:700px){.intro-demos{margin-bottom:42px}}
+.intro-reel-card{position:relative;aspect-ratio:16/9;isolation:isolate;contain:paint;background:var(--paper);clip-path:inset(0 round 3px)}
+.intro-reel-card video{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);max-width:none;aspect-ratio:auto;background:var(--paper);backface-visibility:hidden;transform:translateZ(0)}
+.solver-animation{background:white;border:1px solid var(--line);border-radius:3px;padding:14px}
+.solver-animation svg{display:block;width:100%;height:auto}
+.solver-animation [data-at]{opacity:1;transition:opacity .55s ease}
+#composition.sequence-ready .solver-animation [data-at]:not(.shown){opacity:0}
+#composition.sequence-ready .solver-steps li{transition:opacity .55s ease,transform .55s ease}
+#composition.sequence-ready .solver-steps li:not(.shown){opacity:0;transform:translateY(8px);visibility:hidden}
+.solver-animation-controls{display:flex;justify-content:flex-end;margin-top:8px;gap:8px}
+.solver-animation-controls button{background:transparent;color:var(--secondary);border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px}
+@media(prefers-reduced-motion:reduce){.solver-animation [data-at],#composition.sequence-ready .solver-steps li{transition:none!important}}
+.solver-figure>a[hidden],.solver-animation-controls[hidden]{display:none!important}
+
+/* Keep the GT key consistent with the dedicated ice-blue overlay. */
+.viewer-legend .legend-wire, :root[data-theme=dark] .viewer-legend .legend-wire{border-color:#9ee9f5;background:rgba(158,233,245,.16)}

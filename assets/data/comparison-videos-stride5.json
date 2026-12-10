@@ -1,0 +1,518 @@
+{
+  "stride": 5,
+  "raw_frames": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100,
+    105,
+    110,
+    115,
+    120,
+    125,
+    130,
+    135,
+    140,
+    145,
+    150,
+    155,
+    160,
+    165,
+    170,
+    175,
+    180,
+    185,
+    190,
+    195,
+    200,
+    205,
+    210,
+    215,
+    220,
+    225,
+    230,
+    235,
+    240,
+    245,
+    250,
+    255,
+    260,
+    265,
+    270,
+    275,
+    280,
+    285,
+    290,
+    295,
+    300,
+    305,
+    310,
+    315,
+    320,
+    325,
+    330,
+    335,
+    340,
+    345,
+    350,
+    355,
+    360,
+    365,
+    370,
+    375,
+    380,
+    385,
+    390,
+    395,
+    400
+  ],
+  "frame_count": 81,
+  "temporal_interpolation": false,
+  "ground_shadows": true,
+  "vertex_overlay": false,
+  "floor_plane": "Fixed source floor_z shared by every method and frame",
+  "render_profile": "earth-fixed-floor-shadow-no-vertices-v2",
+  "renderer": "Existing paper PyTorch3D visual-mesh/material renderer; Earth palette, original fixed GT camera and bounds; geometry-projected shadows on the source floor",
+  "clips": [
+    {
+      "scene": "Dual_1115",
+      "stride": 5,
+      "method": "Ours",
+      "frames": 81,
+      "fps": 12.0,
+      "seconds": 6.75,
+      "render_seconds": 60.97,
+      "status": "rendered",
+      "ground_shadows": true,
+      "floor_z": 0.0,
+      "vertex_overlay": false,
+      "render_profile": "earth-fixed-floor-shadow-no-vertices-v2"
+    },
+    {
+      "scene": "Dual_1115",
+      "stride": 5,
+      "method": "RigidFormer",
+      "frames": 81,
+      "fps": 12.0,
+      "seconds": 6.75,
+      "render_seconds": 62.59,
+      "status": "rendered",
+      "ground_shadows": true,
+      "floor_z": 0.0,
+      "vertex_overlay": false,
+      "render_profile": "earth-fixed-floor-shadow-no-vertices-v2"
+    },
+    {
+      "scene": "Dual_1115",
+      "stride": 5,
+      "method": "GT",
+      "frames": 81,
+      "fps": 12.0,
+      "seconds": 6.75,
+      "render_seconds": 64.63,
+      "status": "rendered",
+      "ground_shadows": true,
+      "floor_z": 0.0,
+      "vertex_overlay": false,
+      "render_profile": "earth-fixed-floor-shadow-no-vertices-v2"
+    },
+    {
+      "scene": "MOVi-B_126",
+      "stride": 5,
+      "method": "Ours",
+      "frames": 81,
+      "fps": 12.0,
+      "seconds": 6.75,
+      "render_seconds": 93.43,
+      "status": "rendered",
+      "ground_shadows": true,
+      "floor_z": 0.0,
+      "vertex_overlay": false,
+      "render_profile": "earth-fixed-floor-shadow-no-vertices-v2"
+    },
+    {
+      "scene": "MOVi-A_1042",
+      "stride": 5,
+      "method": "GT",
+      "frames": 81,
+      "fps": 12.0,
+      "seconds": 6.75,
+      "render_seconds": 93.93,
+      "status": "rendered",
+      "ground_shadows": true,
+      "floor_z": 0.0,
+      "vertex_overlay": false,
+      "render_profile": "earth-fixed-floor-shadow-no-vertices-v2"
+    },
+    {
+      "scene": "MOVi-B_126",
+      "stride": 5,
+      "method": "GT",
+      "frames": 81,
+      "fps": 12.0,
+      "seconds": 6.75,
+      "render_seconds": 94.69,
+      "status": "rendered",
+      "ground_shadows": true,
+      "floor_z": 0.0,
+      "vertex_overlay": false,
+      "render_profile": "earth-fixed-floor-shadow-no-vertices-v2"
+    },
+    {
+      "scene": "MOVi-S_545",
+      "stride": 5,
+      "method": "Ours",
+      "frames": 81,
+      "fps": 12.0,
+      "seconds": 6.75,
+      "render_seconds": 97.6,
+      "status": "rendered",
+      "ground_shadows": true,
+      "floor_z": 0.0,
+      "vertex_overlay": false,
+      "render_profile": "earth-fixed-floor-shadow-no-vertices-v2"
+    },
+    {
+      "scene": "MOVi-S_545",
+      "stride": 5,
+      "method": "GT",
+      "frames": 81,
+      "fps": 12.0,
+      "seconds": 6.75,
+      "render_seconds": 98.14,
+      "status": "rendered",
+      "ground_shadows": true,
+      "floor_z": 0.0,
+      "vertex_overlay": false,
+      "render_profile": "earth-fixed-floor-shadow-no-vertices-v2"
+    },
+    {
+      "scene": "MOVi-A_1042",
+      "stride": 5,
+      "method": "Ours",
+      "frames": 81,
+      "fps": 12.0,
+      "seconds": 6.75,
+      "render_seconds": 99.42,
+      "status": "rendered",
+      "ground_shadows": true,
+      "floor_z": 0.0,
+      "vertex_overlay": false,
+      "render_profile": "earth-fixed-floor-shadow-no-vertices-v2"
+    },
+    {
+      "scene": "MOVi-B_126",
+      "stride": 5,
+      "method": "RigidFormer",
+      "frames": 81,
+      "fps": 12.0,
+      "seconds": 6.75,
+      "render_seconds": 99.74,
+      "status": "rendered",
+      "ground_shadows": true,
+      "floor_z": 0.0,
+      "vertex_overlay": false,
+      "render_profile": "earth-fixed-floor-shadow-no-vertices-v2"
+    },
+    {
+      "scene": "MOVi-S_545",
+      "stride": 5,
+      "method": "RigidFormer",
+      "frames": 81,
+      "fps": 12.0,
+      "seconds": 6.75,
+      "render_seconds": 100.33,
+      "status": "rendered",
+      "ground_shadows": true,
+      "floor_z": 0.0,
+      "vertex_overlay": false,
+      "render_profile": "earth-fixed-floor-shadow-no-vertices-v2"
+    },
+    {
+      "scene": "MOVi-A_1042",
+      "stride": 5,
+      "method": "RigidFormer",
+      "frames": 81,
+      "fps": 12.0,
+      "seconds": 6.75,
+      "render_seconds": 101.31,
+      "status": "rendered",
+      "ground_shadows": true,
+      "floor_z": 0.0,
+      "vertex_overlay": false,
+      "render_profile": "earth-fixed-floor-shadow-no-vertices-v2"
+    }
+  ],
+  "atlases": {},
+  "native_playback": {
+    "renderer": "One visible native video with DOM captions; no per-frame canvas copies",
+    "temporal_interpolation": false,
+    "scenes": {
+      "MOVi-B_126": {
+        "desktop": {
+          "path": "assets/video/comparison/stride5/MOVi-B_126-native.mp4",
+          "poster": "assets/video/comparison/stride5/MOVi-B_126-native.webp",
+          "frames": 81,
+          "fps": 12.0,
+          "width": 1952,
+          "height": 554,
+          "duration": 6.75,
+          "rects": {
+            "GT": [
+              0,
+              0,
+              632,
+              554
+            ],
+            "Ours": [
+              660,
+              0,
+              632,
+              554
+            ],
+            "RigidFormer": [
+              1320,
+              0,
+              632,
+              554
+            ]
+          },
+          "header": 80
+        },
+        "mobile": {
+          "path": "assets/video/comparison/stride5/MOVi-B_126-native-mobile.mp4",
+          "poster": "assets/video/comparison/stride5/MOVi-B_126-native-mobile.webp",
+          "frames": 81,
+          "fps": 12.0,
+          "width": 984,
+          "height": 936,
+          "duration": 6.75,
+          "rects": {
+            "GT": [
+              0,
+              0,
+              480,
+              456
+            ],
+            "Ours": [
+              504,
+              0,
+              480,
+              456
+            ],
+            "RigidFormer": [
+              252,
+              480,
+              480,
+              456
+            ]
+          },
+          "header": 96
+        }
+      },
+      "MOVi-A_1042": {
+        "desktop": {
+          "path": "assets/video/comparison/stride5/MOVi-A_1042-native.mp4",
+          "poster": "assets/video/comparison/stride5/MOVi-A_1042-native.webp",
+          "frames": 81,
+          "fps": 12.0,
+          "width": 1952,
+          "height": 554,
+          "duration": 6.75,
+          "rects": {
+            "GT": [
+              0,
+              0,
+              632,
+              554
+            ],
+            "Ours": [
+              660,
+              0,
+              632,
+              554
+            ],
+            "RigidFormer": [
+              1320,
+              0,
+              632,
+              554
+            ]
+          },
+          "header": 80
+        },
+        "mobile": {
+          "path": "assets/video/comparison/stride5/MOVi-A_1042-native-mobile.mp4",
+          "poster": "assets/video/comparison/stride5/MOVi-A_1042-native-mobile.webp",
+          "frames": 81,
+          "fps": 12.0,
+          "width": 984,
+          "height": 936,
+          "duration": 6.75,
+          "rects": {
+            "GT": [
+              0,
+              0,
+              480,
+              456
+            ],
+            "Ours": [
+              504,
+              0,
+              480,
+              456
+            ],
+            "RigidFormer": [
+              252,
+              480,
+              480,
+              456
+            ]
+          },
+          "header": 96
+        }
+      },
+      "MOVi-S_545": {
+        "desktop": {
+          "path": "assets/video/comparison/stride5/MOVi-S_545-native.mp4",
+          "poster": "assets/video/comparison/stride5/MOVi-S_545-native.webp",
+          "frames": 81,
+          "fps": 12.0,
+          "width": 1952,
+          "height": 554,
+          "duration": 6.75,
+          "rects": {
+            "GT": [
+              0,
+              0,
+              632,
+              554
+            ],
+            "Ours": [
+              660,
+              0,
+              632,
+              554
+            ],
+            "RigidFormer": [
+              1320,
+              0,
+              632,
+              554
+            ]
+          },
+          "header": 80
+        },
+        "mobile": {
+          "path": "assets/video/comparison/stride5/MOVi-S_545-native-mobile.mp4",
+          "poster": "assets/video/comparison/stride5/MOVi-S_545-native-mobile.webp",
+          "frames": 81,
+          "fps": 12.0,
+          "width": 984,
+          "height": 936,
+          "duration": 6.75,
+          "rects": {
+            "GT": [
+              0,
+              0,
+              480,
+              456
+            ],
+            "Ours": [
+              504,
+              0,
+              480,
+              456
+            ],
+            "RigidFormer": [
+              252,
+              480,
+              480,
+              456
+            ]
+          },
+          "header": 96
+        }
+      },
+      "Dual_1115": {
+        "desktop": {
+          "path": "assets/video/comparison/stride5/Dual_1115-native.mp4",
+          "poster": "assets/video/comparison/stride5/Dual_1115-native.webp",
+          "frames": 81,
+          "fps": 12.0,
+          "width": 1952,
+          "height": 554,
+          "duration": 6.75,
+          "rects": {
+            "GT": [
+              0,
+              0,
+              632,
+              554
+            ],
+            "Ours": [
+              660,
+              0,
+              632,
+              554
+            ],
+            "RigidFormer": [
+              1320,
+              0,
+              632,
+              554
+            ]
+          },
+          "header": 80
+        },
+        "mobile": {
+          "path": "assets/video/comparison/stride5/Dual_1115-native-mobile.mp4",
+          "poster": "assets/video/comparison/stride5/Dual_1115-native-mobile.webp",
+          "frames": 81,
+          "fps": 12.0,
+          "width": 984,
+          "height": 936,
+          "duration": 6.75,
+          "rects": {
+            "GT": [
+              0,
+              0,
+              480,
+              456
+            ],
+            "Ours": [
+              504,
+              0,
+              480,
+              456
+            ],
+            "RigidFormer": [
+              252,
+              480,
+              480,
+              456
+            ]
+          },
+          "header": 96
+        }
+      }
+    }
+  }
+}

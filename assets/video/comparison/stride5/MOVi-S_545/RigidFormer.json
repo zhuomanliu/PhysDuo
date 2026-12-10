@@ -1,0 +1,14 @@
+{
+  "scene": "MOVi-S_545",
+  "stride": 5,
+  "method": "RigidFormer",
+  "frames": 81,
+  "fps": 12.0,
+  "seconds": 6.75,
+  "render_seconds": 100.33,
+  "status": "rendered",
+  "ground_shadows": true,
+  "floor_z": 0.0,
+  "vertex_overlay": false,
+  "render_profile": "earth-fixed-floor-shadow-no-vertices-v2"
+}

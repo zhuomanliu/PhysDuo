@@ -1,0 +1,14 @@
+{
+  "scene": "MOVi-B_126",
+  "stride": 10,
+  "method": "Ours",
+  "frames": 41,
+  "fps": 6.0,
+  "seconds": 6.83,
+  "render_seconds": 50.25,
+  "status": "rendered",
+  "ground_shadows": true,
+  "floor_z": 0.0,
+  "vertex_overlay": false,
+  "render_profile": "earth-fixed-floor-shadow-no-vertices-v2"
+}

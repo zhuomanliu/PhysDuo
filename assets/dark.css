@@ -1,0 +1,102 @@
+/* Dark theme. Active when <html data-theme="dark">, set by the inline script in
+   index.html from the saved choice or the system preference. Deep navy base with
+   soft brand-colored glows, translucent surfaces and white-alpha lines. Figures and
+   rendered videos keep white backgrounds because the media itself is rendered on white. */
+:root[data-theme=dark]{color-scheme:dark;--bg0:#0c1016;--bg1:#11161d;--paper:#11161d;--green:#7fb87a;--white:rgba(255,255,255,.06);--ink:rgba(255,255,255,.92);--secondary:rgba(255,255,255,.66);--faint:rgba(255,255,255,.48);--blue:#6ea8df;--blue-dark:#a7caec;--blue-soft:rgba(110,168,223,.10);--gold:#e2b52c;--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.08);--surface:rgba(255,255,255,.04);--fill-blue:#3a74ad;--fill-blue-hover:#2f5f8f;--shadow:0 18px 60px rgba(0,0,0,.45)}
+:root[data-theme=dark] body{background:var(--bg1)}
+/* Glows sit on a fixed layer so they stay put while the page scrolls. */
+:root[data-theme=dark] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1200px 650px at 15% -8%,rgba(51,111,168,.28),transparent 58%),radial-gradient(1000px 600px at 88% 0%,rgba(110,168,223,.16),transparent 60%),radial-gradient(900px 650px at 0% 100%,rgba(87,146,81,.13),transparent 65%),radial-gradient(900px 650px at 100% 85%,rgba(51,111,168,.15),transparent 65%),linear-gradient(180deg,var(--bg0),var(--bg1))}
+:root[data-theme=dark] ::selection{background:rgba(110,168,223,.35)}
+
+/* Navigation and outline */
+:root[data-theme=dark] .topbar{background:linear-gradient(180deg,rgba(12,16,22,.88),rgba(12,16,22,.62));border-bottom-color:var(--line2)}
+:root[data-theme=dark] .outline{background:none}
+:root[data-theme=dark] .outline a,:root[data-theme=dark] .outline a.outline-feature{color:var(--faint)}
+:root[data-theme=dark] .outline a.active,:root[data-theme=dark] .outline a:hover{color:var(--blue)}
+:root[data-theme=dark] .outline a::before{background:rgba(255,255,255,.22)}
+:root[data-theme=dark] .outline a.active::before{box-shadow:0 0 0 3px rgba(110,168,223,.18)}
+:root[data-theme=dark] .outline a.active::before,:root[data-theme=dark] .outline a.is-past::before{background:var(--blue)}
+:root[data-theme=dark] .rail-bottom .micro{color:var(--faint)}
+
+/* Hero */
+:root[data-theme=dark] .eyebrow-sep,:root[data-theme=dark] .plus{color:rgba(255,255,255,.3)}
+:root[data-theme=dark] .hero .tagline a,:root[data-theme=dark] .hero-authors a{text-decoration-color:rgba(110,168,223,.4)}
+:root[data-theme=dark] .hero-affiliations img{color-scheme:dark}
+
+/* Buttons and controls (solid blue fills keep white text readable) */
+:root[data-theme=dark] .button,:root[data-theme=dark] .small-button,:root[data-theme=dark] select{border-color:var(--line);background:rgba(255,255,255,.04)}
+:root[data-theme=dark] .button:hover,:root[data-theme=dark] .small-button:hover{border-color:rgba(110,168,223,.55);background:rgba(255,255,255,.07)}
+:root[data-theme=dark] select option{background:var(--bg1)}
+:root[data-theme=dark] .button.primary,:root[data-theme=dark] .segmented button.active,:root[data-theme=dark] .skip-link{background:var(--fill-blue);border-color:var(--fill-blue)}
+:root[data-theme=dark] .button.primary:hover{background:var(--fill-blue-hover)}
+:root[data-theme=dark] .segmented{border-color:var(--line)}
+:root[data-theme=dark] .segmented button:hover:not(.active){background:rgba(255,255,255,.07)}
+:root[data-theme=dark] .small-button[aria-pressed=true]{background:var(--blue-soft);border-color:rgba(110,168,223,.55)}
+:root[data-theme=dark] #metric-horizons button::after{background:rgba(110,168,223,.22)}
+
+/* Intro video */
+:root[data-theme=dark] .video-placeholder{background-color:var(--surface);border-color:var(--line2);background-image:radial-gradient(rgba(255,255,255,.08) .7px,transparent .7px);box-shadow:var(--shadow)}
+:root[data-theme=dark] .play-outline{border-color:rgba(110,168,223,.4)}
+
+/* Figures: captions go dark, image areas stay white */
+:root[data-theme=dark] .teaser-figure figcaption,:root[data-theme=dark] .paper-figure figcaption{background:var(--surface);border-top-color:var(--line2)}
+:root[data-theme=dark] .paper-figure,:root[data-theme=dark] .scale-domino,:root[data-theme=dark] .scale-grid figure,:root[data-theme=dark] .teaser-figure{background:var(--surface);border-color:var(--line2);box-shadow:var(--shadow)}
+:root[data-theme=dark] .scale-grid figcaption,:root[data-theme=dark] .scale-domino>figcaption{border-top-color:var(--line2)}
+:root[data-theme=dark] .primitive>img,:root[data-theme=dark] .primitive-video,:root[data-theme=dark] .mass-comparison img{border-color:var(--line2)}
+:root[data-theme=dark] .figure-source-link{text-decoration-color:rgba(110,168,223,.4)}
+:root[data-theme=dark] .figure-note{color:var(--faint)}
+
+/* Method section */
+:root[data-theme=dark] .primitive,:root[data-theme=dark] .architecture-notes article{border-top-color:rgba(110,168,223,.35)}
+:root[data-theme=dark] .primitive:nth-child(2),:root[data-theme=dark] .architecture-notes article:nth-child(2){border-top-color:rgba(226,181,44,.45)}
+:root[data-theme=dark] .step-number.gold{color:var(--gold)}
+:root[data-theme=dark] .composition-diagram{background:var(--surface);border-color:var(--line2)}
+:root[data-theme=dark] .pair-tokens span{border-color:rgba(110,168,223,.4);background:rgba(255,255,255,.03)}
+:root[data-theme=dark] .architecture-state{border-top-color:var(--line);border-bottom-color:var(--line)}
+
+/* Comparisons: comparison.js masks the rollout video to its tiles, so the gaps show
+   the page; caption bars are opaque to cover the light headers baked into the video. */
+:root[data-theme=dark] .comparison-stage{background:transparent}
+:root[data-theme=dark] .comparison-stage .comparison-tile figcaption{background:#1f3043;border-bottom-color:rgba(110,168,223,.25)}
+:root[data-theme=dark] .comparison-stage .comparison-tile{border-color:var(--line)}
+:root[data-theme=dark] .comparison-stage .comparison-tile.ours{border-color:var(--blue)}
+:root[data-theme=dark] .comparison-tile:not(.comparison-stage .comparison-tile){background:var(--surface);border-color:var(--line2)}
+:root[data-theme=dark] .comparison-tile:not(.comparison-stage .comparison-tile) figcaption{border-bottom-color:var(--line2)}
+
+/* 3D viewer */
+:root[data-theme=dark] .viewer-shell{border-color:var(--line);background:var(--bg1);box-shadow:var(--shadow)}
+:root[data-theme=dark] .viewer-toolbar,:root[data-theme=dark] .viewer-options{background:rgba(255,255,255,.04);border-color:var(--line2)}
+:root[data-theme=dark] .viewer-methods{border-color:var(--line2)}
+:root[data-theme=dark] .method-chip{background:rgba(255,255,255,.03);border-color:var(--line)}
+:root[data-theme=dark] .method-chip:has(input:checked){border-color:rgba(110,168,223,.5)}
+:root[data-theme=dark] .viewer-stage{background:#0f141b}
+:root[data-theme=dark] .viewer-status{background:rgba(15,20,27,.93)}
+:root[data-theme=dark] .viewer-legend{color:var(--faint)}
+:root[data-theme=dark] .viewer-physics{background:rgba(17,22,29,.94);box-shadow:0 4px 20px #0003}
+:root[data-theme=dark] .viewer-physics th{background:none}
+:root[data-theme=dark] .legend-wire{border-color:rgba(255,255,255,.4)}
+:root[data-theme=dark] .viewer-shell.expanded{box-shadow:0 0 0 30px rgba(0,0,0,.7)}
+
+/* Benchmarks and tables */
+:root[data-theme=dark] .benchmark-figure{background:var(--surface);border-color:var(--line2);box-shadow:var(--shadow)}
+:root[data-theme=dark] .bar-track{background:rgba(255,255,255,.07)}
+:root[data-theme=dark] .bar-fill{background:rgba(255,255,255,.32)}
+:root[data-theme=dark] .table-details{border-color:var(--line2)}
+:root[data-theme=dark] th{background:rgba(255,255,255,.05)}
+
+/* Scaling */
+:root[data-theme=dark] .scaling-section{background:rgba(255,255,255,.035);border-color:var(--line2);border-top-color:rgba(110,168,223,.6);box-shadow:var(--shadow)}
+:root[data-theme=dark] .scaling-transfer{background:rgba(255,255,255,.04);border-color:var(--line)}
+
+/* Resources, BibTeX, footer */
+:root[data-theme=dark] .resource-pending strong{color:var(--faint)}
+:root[data-theme=dark] pre{background:rgba(255,255,255,.04);border-color:var(--line2);color:rgba(214,228,240,.85)}
+:root[data-theme=dark] footer p{color:var(--faint)}
+:root[data-theme=dark] footer p a{border-bottom-color:var(--line)}
+
+/* Theme toggle (both themes) */
+.theme-toggle{display:grid;place-items:center;width:34px;height:34px;flex:none;border:1px solid var(--line);border-radius:50%;color:var(--secondary);transition:color .2s,border-color .2s}
+.theme-toggle:hover{color:var(--blue);border-color:var(--blue)}
+.theme-toggle svg{width:16px;height:16px}
+.theme-toggle .icon-sun,:root[data-theme=dark] .theme-toggle .icon-moon{display:none}
+:root[data-theme=dark] .theme-toggle .icon-sun{display:block}

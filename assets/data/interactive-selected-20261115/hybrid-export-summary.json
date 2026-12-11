@@ -21,6 +21,7 @@
     "movia-124",
     "movia-140",
     "movia-236",
+    "movia-255",
     "movia-281",
     "movia-301",
     "movia-316",
@@ -54,7 +55,7 @@
     "movis-772",
     "movis-1197"
   ],
-  "comparisons": 159,
+  "comparisons": 162,
   "max_gt_alignment_error_m": 2.449215042315275e-07,
-  "source_sha256": "51accefeff0017fc173eb3f3462b7b5a6d2f49245407c2fcba2b1482ce1133b3"
+  "source_sha256": "bc44f745b9ac87939c6bf3c1e084682de793a4d100a67f964c640bdc21d49af4"
 }

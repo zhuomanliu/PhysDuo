@@ -23,7 +23,7 @@
     if(!cache.has(path)){
       const result=new Promise((resolve,reject)=>{
         const script=document.createElement('script');
-        script.src='assets/data/interactive-selected-20261115/'+path+'.js?v=hybrid-7fae1c7479ad';
+        script.src='assets/data/interactive-selected-20261115/'+path+'.js?v=hybrid-ff939d8d6ecb';
         script.onload=()=>{
           const data=script.sceneData;
           script.remove();

@@ -1,7 +1,7 @@
 <h1 align="center">PhysDuo: Learning Self and Pairwise Contact Dynamics for Compositional Multi-Object Simulation</h1>
 
 <p align="center">
-  <img alt="arXiv paper (link forthcoming)" height="26" src="https://img.shields.io/badge/arXiv-Paper-B31B1B?logo=arxiv&amp;logoColor=white">
+  <a href="https://arxiv.org/pdf/2612.16958"><img alt="arXiv paper (PDF)" height="26" src="https://img.shields.io/badge/arXiv-Paper-B31B1B?logo=arxiv&amp;logoColor=white"></a>
   <a href="https://zhuomanliu.github.io/PhysDuo"><img alt="Project Page" height="26" src="https://img.shields.io/badge/Project%20Page-Website-71A82F?logo=googlechrome&amp;logoColor=white"></a>
   <a href="https://huggingface.co/datasets/zmliu1122/physduo"><img alt="Hugging Face dataset" height="26" src="https://img.shields.io/badge/Hugging%20Face-Dataset-1682BE?logo=huggingface"></a>
   <a href="https://huggingface.co/zmliu1122/physduo"><img alt="Hugging Face checkpoints" height="26" src="https://img.shields.io/badge/Hugging%20Face-Checkpoints-1682BE?logo=huggingface"></a>

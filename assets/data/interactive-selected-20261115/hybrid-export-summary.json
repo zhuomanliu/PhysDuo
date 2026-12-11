@@ -33,6 +33,7 @@
     "movib-4",
     "movib-47",
     "movib-54",
+    "movib-55",
     "movib-78",
     "movib-172",
     "movib-203",
@@ -59,7 +60,7 @@
     "movis-772",
     "movis-1197"
   ],
-  "comparisons": 174,
+  "comparisons": 177,
   "max_gt_alignment_error_m": 2.449215042315275e-07,
-  "source_sha256": "d3b686268ab18fce32511749e3cbc76fa4a0e500a4234ec0d24902d3fe7cf240"
+  "source_sha256": "7fae1c7479adcc6c99a251bb4b1239f9f2888286d1e95c26dae5df586c661c5a"
 }

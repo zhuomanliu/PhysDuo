@@ -53,10 +53,11 @@
     "movis-301",
     "movis-330",
     "movis-348",
+    "movis-487",
     "movis-772",
     "movis-1197"
   ],
-  "comparisons": 165,
+  "comparisons": 168,
   "max_gt_alignment_error_m": 2.449215042315275e-07,
-  "source_sha256": "b7405fefe7f61027b9feac474a854f0f9b17e2dff24baf2605db3eb819ce96e8"
+  "source_sha256": "ab7786e7979739b2c88368dad60fc2a88399550566443930badf8da8b3ed0536"
 }

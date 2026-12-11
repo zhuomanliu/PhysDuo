@@ -62,9 +62,10 @@
     "movis-348",
     "movis-487",
     "movis-772",
+    "movis-812",
     "movis-1197"
   ],
-  "comparisons": 189,
+  "comparisons": 192,
   "max_gt_alignment_error_m": 2.449215042315275e-07,
-  "source_sha256": "f0d73661b8600536b41ffe40ed9c62f17da05c744e8b2772057efcd3a70c9b87"
+  "source_sha256": "7321d0849d8067442bc2c3d8fbfae5140cc4e9bf64a5c4c9d3b0e4a1e7321749"
 }

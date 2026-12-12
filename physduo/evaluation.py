@@ -13,7 +13,7 @@ import torch
 import trimesh
 
 from .models import PairDynamics, SelfDynamics
-from .data import force_conditions, point_sample_indices
+from .data import force_conditions, initial_velocity, point_sample_indices
 from .rollout import rollout
 from .contact import CONTACT_MODES
 from .collision_geometry import fit_rigid
@@ -81,12 +81,7 @@ def _load_object(
         )
         sampled = trajectory[:, indices].numpy()
         gravity_flag = _scalar(handle, "gravity", 1.0)
-        velocity_key = "velocities" if "velocities" in handle else "drag_force"
-        velocity = (
-            np.asarray(handle[velocity_key], dtype=np.float32).reshape(-1, 3)[0]
-            if velocity_key in handle
-            else np.zeros(3, dtype=np.float32)
-        ) * coordinate_scale
+        velocity = initial_velocity(handle, coordinate_scale)
         if "mass" in handle:
             mass = float(np.asarray(handle["mass"]).reshape(-1).mean())
         elif "vol" in handle:

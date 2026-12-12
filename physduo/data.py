@@ -22,8 +22,15 @@ def _scalar(handle: h5py.File, key: str, default: float) -> float:
     return float(np.asarray(handle[key]).reshape(-1)[0]) if key in handle else default
 
 
-def _vector(handle: h5py.File, key: str, default: tuple[float, float, float]) -> np.ndarray:
-    return np.asarray(handle[key], dtype=np.float32).reshape(-1, 3)[0] if key in handle else np.asarray(default, np.float32)
+def initial_velocity(handle: h5py.File, coordinate_scale: float) -> np.ndarray:
+    """Read initial velocity in model coordinates from either released H5 format."""
+    # Full-mesh exports store scene-normalized initial velocity as drag_force.
+    key = "velocities" if "velocities" in handle else "drag_force"
+    velocity = (
+        np.asarray(handle[key], dtype=np.float32).reshape(-1, 3)[0]
+        if key in handle else np.zeros(3, dtype=np.float32)
+    )
+    return velocity * coordinate_scale
 
 
 def _read_scene_list(path: str | Path) -> list[str]:
@@ -465,7 +472,7 @@ class TrajectoryDataset(Dataset):
                 )[0]
             gravity_flag = _scalar(handle, "gravity", 1.0)
             gravity = torch.tensor([0.0, 0.0, -9.81 * gravity_flag])
-            initial_velocity = torch.from_numpy(_vector(handle, "velocities", (0.0, 0.0, 0.0))) * coordinate_scale
+            velocity = torch.from_numpy(initial_velocity(handle, coordinate_scale))
             if "mass" in handle:
                 mass = float(np.asarray(handle["mass"]).reshape(-1).mean())
             elif "vol" in handle:
@@ -482,7 +489,7 @@ class TrajectoryDataset(Dataset):
             force, drag_point = force_conditions(
                 handle,
                 coordinate_scale=coordinate_scale,
-                initial_velocity=initial_velocity.numpy(),
+                initial_velocity=velocity.numpy(),
                 mass=mass,
                 reference_dt=self.reference_dt,
                 center=trajectory[0].mean(0).numpy(),
@@ -498,7 +505,7 @@ class TrajectoryDataset(Dataset):
         )[0]
         physical = torch.cat((
             gravity,
-            initial_velocity,
+            velocity,
             torch.tensor([
                 mass, friction, restitution, floor, gravity_flag, material,
             ]),

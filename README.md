@@ -131,10 +131,13 @@ For MOVi-B or MOVi-S, change the data directory and choose a new output director
 ## 📚 Citation
 
 ```bibtex
-@misc{physduo2026,
-  title = {PhysDuo: Learning Self and Pairwise Contact Dynamics for Compositional Multi-Object Simulation},
-  author = {Liu, Zhuoman and Sun, Shufan and Wang, Chen and
-            Yang, Yin and Gu, Jiatao and Liu, Lingjie},
-  year = {2026}
+@misc{liu2026physduolearningselfpairwise,
+      title={PhysDuo: Learning Self and Pairwise Contact Dynamics for Compositional Multi-Object Simulation},
+      author={Zhuoman Liu and Shufan Sun and Chen Wang and Yin Yang and Jiatao Gu and Lingjie Liu},
+      year={2026},
+      eprint={2612.16958},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.16958},
 }
 ```
